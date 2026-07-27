@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://b841qi4gort4o"]
+
+[ext_resource type="Script" uid="uid://bwbsnvodkxxcj" path="res://scripts/cpu_paddle.gd" id="1_mnibw"]
+[ext_resource type="Texture2D" uid="uid://cruh0je4phlo6" path="res://assets/arts/Computer.png" id="2_lok1w"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hnk6x"]
+size = Vector2(14.347977, 119.06491)
+
+[node name="CPUPaddle" type="CharacterBody2D" unique_id=159708528]
+motion_mode = 1
+script = ExtResource("1_mnibw")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2131033193]
+texture = ExtResource("2_lok1w")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2031022058]
+position = Vector2(0.14294747, 0.46757802)
+scale = Vector2(1.095214, 0.9989101)
+shape = SubResource("RectangleShape2D_hnk6x")

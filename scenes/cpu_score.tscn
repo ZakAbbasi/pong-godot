@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://brh58c5y333ax"]
+
+[ext_resource type="Script" uid="uid://ca3f5ycyatsrl" path="res://scripts/cpu_score.gd" id="1_a0mgx"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_a0mgx"]
+font_size = 64
+
+[node name="CPUScore" type="Control" unique_id=2099042526]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -1152.0
+offset_bottom = -648.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_a0mgx")
+
+[node name="Label" type="Label" parent="." unique_id=1630581998]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+text = "0"
+label_settings = SubResource("LabelSettings_a0mgx")

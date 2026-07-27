@@ -1,0 +1,76 @@
+[gd_scene format=3 uid="uid://dv1uuf8ekm2l5"]
+
+[ext_resource type="Script" uid="uid://c51pdyjt6d4cj" path="res://scripts/main.gd" id="1_jyhfs"]
+[ext_resource type="Texture2D" uid="uid://bvjtna1o1bak5" path="res://assets/arts/Board.png" id="1_o5qli"]
+[ext_resource type="PackedScene" uid="uid://bggnlba1jmxc0" path="res://scenes/player_paddle.tscn" id="2_0wfyh"]
+[ext_resource type="PackedScene" uid="uid://dhabs3fxf4gxp" path="res://scenes/ball.tscn" id="3_sugp2"]
+[ext_resource type="PackedScene" uid="uid://b841qi4gort4o" path="res://scenes/cpu_paddle.tscn" id="4_tbgi4"]
+[ext_resource type="PackedScene" uid="uid://bwa2bfajhxk6e" path="res://scenes/player_score.tscn" id="6_tefeu"]
+[ext_resource type="PackedScene" uid="uid://brh58c5y333ax" path="res://scenes/cpu_score.tscn" id="7_o6xl0"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0wfyh"]
+size = Vector2(1147, 10)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_o6xl0"]
+size = Vector2(29.609886, 1.663291)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tipki"]
+size = Vector2(29.541483, 1.0988617)
+
+[node name="Main" type="Node2D" unique_id=1731259827]
+script = ExtResource("1_jyhfs")
+
+[node name="Level" type="StaticBody2D" parent="." unique_id=178293074]
+
+[node name="Board" type="Sprite2D" parent="Level" unique_id=712356128]
+position = Vector2(575.5, 325.25)
+scale = Vector2(1.4301745, 1.4318681)
+texture = ExtResource("1_o5qli")
+
+[node name="CollisionShapeBottom" type="CollisionShape2D" parent="Level" unique_id=437773686]
+position = Vector2(574, 655)
+shape = SubResource("RectangleShape2D_0wfyh")
+
+[node name="CollisionShapeTop" type="CollisionShape2D" parent="Level" unique_id=1099504307]
+position = Vector2(576, -1)
+shape = SubResource("RectangleShape2D_0wfyh")
+
+[node name="PlayerArea" type="StaticBody2D" parent="." unique_id=1347718789 groups=["player"]]
+
+[node name="CollisionShapeLeft" type="CollisionShape2D" parent="PlayerArea" unique_id=1692818453 groups=["player"]]
+position = Vector2(-3.1501858, 325.50348)
+rotation = -1.571477
+scale = Vector2(21.985895, -6.4591994)
+shape = SubResource("RectangleShape2D_o6xl0")
+
+[node name="CPUArea" type="StaticBody2D" parent="." unique_id=601262566 groups=["cpu"]]
+
+[node name="CollisionShapeRight" type="CollisionShape2D" parent="CPUArea" unique_id=1430791820]
+position = Vector2(1153.5485, 324.74915)
+rotation = 1.5701156
+scale = Vector2(21.985996, -6.459)
+shape = SubResource("RectangleShape2D_tipki")
+
+[node name="PlayerPaddle" parent="." unique_id=1090804084 instance=ExtResource("2_0wfyh")]
+position = Vector2(11, 290)
+
+[node name="CPUPaddle" parent="." unique_id=159708528 instance=ExtResource("4_tbgi4")]
+position = Vector2(1141, 290)
+
+[node name="Ball" parent="." unique_id=1995350878 instance=ExtResource("3_sugp2")]
+position = Vector2(579, 331)
+
+[node name="PlayerScore" parent="." unique_id=1710928492 instance=ExtResource("6_tefeu")]
+offset_left = 512.00006
+offset_top = 31.999998
+offset_right = 512.00006
+offset_bottom = 31.999998
+
+[node name="CPUScore" parent="." unique_id=2099042526 instance=ExtResource("7_o6xl0")]
+offset_left = 592.0
+offset_top = 32.0
+offset_right = 592.0
+offset_bottom = 32.0
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1509533637]
+position = Vector2(575, 331)
